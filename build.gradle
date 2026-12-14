@@ -1,0 +1,84 @@
+buildscript {
+    if (!project.hasProperty('localClasspathFile')) {
+        repositories {
+            gradlePluginPortal()
+            maven { url = 'https://maven.neoforged.net/releases' }
+            mavenCentral()
+        }
+        dependencies { classpath 'net.neoforged:moddev-gradle:2.0.148' }
+    }
+}
+
+plugins { id 'java' }
+
+group = 'com.wzz.starsource'
+version = '1.2fix3-nf4'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+def slashBlade = file('libs/SlashBladeResharped-2.0.7-1.21.1.jar')
+dependencies {
+    implementation files(slashBlade)
+}
+
+// A local, already patched NeoForge classpath can be used for offline release checks.
+def localClasspath = providers.gradleProperty('localClasspathFile')
+if (localClasspath.isPresent()) {
+    dependencies {
+        compileOnly files(file(localClasspath.get()).readLines('UTF-8').findAll { !it.isBlank() })
+    }
+} else {
+    apply plugin: 'net.neoforged.moddev'
+    neoForge {
+        version = '21.1.228'
+        mods {
+            starsource { sourceSet sourceSets.main }
+        }
+        runs {
+            client { client() }
+            server { server() }
+        }
+    }
+}
+
+tasks.named('compileJava') {
+    options.encoding = 'UTF-8'
+    options.compilerArgs.add('-proc:none')
+    doFirst {
+        if (!slashBlade.isFile()) {
+            throw new GradleException("Place ${slashBlade.name} in libs/ before building.")
+        }
+    }
+}
+
+tasks.named('jar') {
+    archiveFileName = "StarSourceBlade-${project.version}-mc1.21.1-SB2.0.7.jar"
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+    from(files('LICENSE', 'CREDITS.md')) { into 'META-INF' }
+}
+
+def portJar = tasks.named('jar').flatMap { it.archiveFile }
+def portVersion = version.toString()
+tasks.register('checkPort') {
+    inputs.file(portJar)
+    doLast {
+        def archive = portJar.get().asFile
+        new java.util.zip.ZipFile(archive).withCloseable { zip ->
+            def names = zip.entries().toList()*.name
+            assert names.findAll { it.endsWith('.class') }.every { it.startsWith('com/wzz/starsource/') }
+            assert !names.any { it.endsWith('.jar') || it.startsWith('assets/slashblade/') }
+            assert !names.any { it ==~ /assets\/starsource\/model\/(base\.obj|slashdim\..+)/ }
+            assert names.count { it ==~ /com\/wzz\/starsource\/slasharts\/\w+SlashArts\.class/ } == 11
+            assert names.count { it ==~ /data\/starsource\/recipe\/.+\.json/ } == 14
+            def models = names.findAll { it ==~ /assets\/starsource\/models\/item\/.+_blade\.json/ }
+            assert models.size() == 11
+            models.each { n ->
+                assert new groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry(n))) == [parent:'slashblade:item/slashblade']
+            }
+            def meta = zip.getInputStream(zip.getEntry('META-INF/neoforge.mods.toml')).getText('UTF-8')
+            assert meta.contains('version="' + portVersion + '"')
+            assert meta.contains('Zero_warmth') && meta.contains('AI-assisted') && meta.contains('wzz')
+        }
+    }
+}
+tasks.named('check') { dependsOn 'checkPort' }
