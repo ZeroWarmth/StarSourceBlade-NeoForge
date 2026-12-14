@@ -1,0 +1,16 @@
+/.gradle/
+/build/
+/run/
+/runs/
+/libs/
+/out/
+/.idea/
+/.vscode/
+*.iml
+*.log
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.class
+.env
+local.properties
+.DS_Store
