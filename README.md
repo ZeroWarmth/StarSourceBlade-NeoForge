@@ -26,10 +26,33 @@ R4 was tested in single-player on NeoForge 21.1.267. Some attacks spawn over a t
 **测试范围：** R4 已在 NeoForge 21.1.267 的单人世界测试。部分剑技会一次生成上千个实体，建议先在测试存档中确认性能。尚未验证独立服务器、光影和完整整合包兼容性。
 
 ### Credits & permissions · 署名与授权
-- Original / 原作：[StarSource by wzz](https://modrinth.com/mod/starsource) · 1.2fix3
-- Port / 移植：**Zero_warmth** · AI-assisted / AI 辅助制作
-- Authorized unofficial port, not an official release by wzz. The author has permitted publication of the port’s source on GitHub. **All Rights Reserved.**
-- 经原作者授权移植并在 GitHub 公开移植源码，非 wzz 官方发布。保留所有权利。Zero_warmth 不参与本项目的 CurseForge 作者奖励。
+
+- Original Author / 原作者：[wzz (WoZhiZhan)](https://github.com/WoZhiZhan)
+- Original Repository / 原版源码：[Star Source Blade](https://github.com/WoZhiZhan/Star-Source-Blade)
+- Original Mod / 原版模组：[StarSource](https://modrinth.com/mod/starsource)
+- Original Version / 原版版本：Forge 1.20.1 - 1.2fix3
+- NeoForge Port / 移植维护：[Zero_warmth](https://github.com/ZeroWarmth)
+- Development / 制作方式：AI-assisted development（AI 辅助制作）
+- License / 许可证：All Rights Reserved
+
+### Special Thanks · 特别鸣谢
+
+Special thanks to **wzz (WoZhiZhan)** for creating the original
+StarSourceBlade mod and granting permission to port, publish
+and publicly share the source code of this unofficial NeoForge version.
+
+This port was originally created for a personal modpack currently
+under development, with the aim of preserving the original gameplay
+and unique special attacks on newer Minecraft versions.
+
+特别感谢原作者 **wzz（我之战）** 制作了如此优秀的星源拔刀剑，
+并授权本项目进行高版本移植、公开发布及公开移植版源码。
+
+本项目最初是为了一个正在制作中的整合包而诞生，
+旨在让更多高版本玩家体验原版星源拔刀剑独特的玩法与剑技。
+
+本项目为非官方移植版本，使用 AI 辅助完成移植工作。
+原作品版权归原作者及相应权利人所有。
 
 ## Build from source · 从源码构建
 
