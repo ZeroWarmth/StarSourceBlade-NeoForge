@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "material": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:totem_of_undying"
+          }
+        ]
+      }
+    },
+    "known": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "starsource:blessing_stars"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "material",
+      "known"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "starsource:blessing_stars"
+    ]
+  }
+}

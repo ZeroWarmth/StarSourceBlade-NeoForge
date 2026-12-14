@@ -1,0 +1,27 @@
+{
+  "type": "slashblade:shaped_blade",
+  "pattern": [
+    "000",
+    "010",
+    "000"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:lava_bucket"
+    },
+    "1": {
+      "item": "starsource:star_burst_blade"
+    }
+  },
+  "result": {
+    "id": "starsource:spark_blade",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:sharpness": 1
+        }
+      }
+    }
+  },
+  "category": "equipment"
+}

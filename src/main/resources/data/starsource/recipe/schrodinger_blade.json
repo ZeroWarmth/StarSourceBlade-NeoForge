@@ -1,0 +1,27 @@
+{
+  "type": "slashblade:shaped_blade",
+  "pattern": [
+    "000",
+    "010",
+    "000"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:egg"
+    },
+    "1": {
+      "item": "starsource:frost_moon_blade"
+    }
+  },
+  "result": {
+    "id": "starsource:schrodinger_blade",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:sharpness": 1
+        }
+      }
+    }
+  },
+  "category": "equipment"
+}

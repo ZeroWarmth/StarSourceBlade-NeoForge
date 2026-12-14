@@ -1,0 +1,33 @@
+{
+  "type": "slashblade:shaped_blade",
+  "pattern": [
+    "200",
+    "010",
+    "003"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:diamond_sword"
+    },
+    "1": {
+      "item": "starsource:astral_shadow_blade"
+    },
+    "2": {
+      "item": "minecraft:netherite_block"
+    },
+    "3": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "starsource:super_astral_shadow_blade",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:sharpness": 1
+        }
+      }
+    }
+  },
+  "category": "equipment"
+}

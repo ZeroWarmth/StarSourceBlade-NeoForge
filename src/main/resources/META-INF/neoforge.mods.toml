@@ -1,0 +1,27 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+[[mods]]
+modId="starsource"
+version="1.2fix3-nf4"
+displayName="StarSourceBlade (Unofficial NeoForge Port)"
+authors="wzz (original), Zero_warmth (NeoForge port)"
+credits="Original mod by wzz. AI-assisted port by Zero_warmth."
+description="""
+Unofficial AI-assisted port of wzz's StarSourceBlade for SlashBlade Resharped 2.0.7, made for a modpack yet to be named.
+经原作者 wzz 授权，由 Zero_warmth 使用 AI 辅助移植，最初为一款尚未定名的整合包制作。
+Original / 原作：https://modrinth.com/mod/starsource
+"""
+[[dependencies.starsource]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.228,21.2)"
+[[dependencies.starsource]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+[[dependencies.starsource]]
+modId="slashblade"
+type="required"
+versionRange="[2.0.7-1.21.1]"
+ordering="AFTER"

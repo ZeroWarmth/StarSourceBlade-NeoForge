@@ -1,0 +1,30 @@
+{
+  "type": "slashblade:shaped_blade",
+  "pattern": [
+    "000",
+    "010",
+    "222"
+  ],
+  "key": {
+    "0": {
+      "item": "minecraft:diamond_sword"
+    },
+    "1": {
+      "item": "starsource:astral_shadow_blade"
+    },
+    "2": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "starsource:star_burst_blade",
+    "components": {
+      "minecraft:enchantments": {
+        "levels": {
+          "minecraft:sharpness": 1
+        }
+      }
+    }
+  },
+  "category": "equipment"
+}
